@@ -9,6 +9,13 @@ const app = new App ({
 });
 
 (async () => {
+    app.event('member_joined_channel', async ({event, say}) => {
+        if (event.channel === process.env.CHANNEL_ID) {
+            await say(`Welcome dear <@${event.user}>!\n[rest of the welcome message tbd]`);
+        }
+    });
+
+
     await app.start(process.env.PORT || 3000);
 
     app.logger.info('tbd slack bot running now...')
